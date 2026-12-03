@@ -1,5 +1,6 @@
 (ns dcd-website.nav
-  (:require [dcd-website.footer :refer [past-editions]]))
+  (:require [clojure.string :as string]
+            [dcd-website.footer :refer [past-editions]]))
 
 (def ^:private sections
   [["About"              "/#about"]
@@ -26,7 +27,45 @@
      (for [year past-editions]
        [:li [:a {:href (str "dcd" year ".html") :onclick "closeNav()"} year]])]]])
 
-(defn nav-component []
+(defn- element-ids
+  "All the ids used in a hiccup tree, from both `:tag#id` keywords and
+  `{:id ...}` attribute maps."
+  [tree]
+  (->> (tree-seq coll? seq tree)
+       (keep (fn [node]
+               (cond
+                 (keyword? node) (second (re-find #"#([^.#]+)" (name node)))
+                 (map? node)     (some-> (:id node) name))))
+       set))
+
+(defn page-ctas
+  "Calls to action for the current event, derived from the blocks that are
+  actually rendered on the page: the CfP and/or the ticket registration."
+  [main-component]
+  (let [ids (element-ids main-component)]
+    (cond-> []
+      (ids "cfp")     (conj ["Submit a talk" "/#cfp"])
+      (ids "tickets") (conj ["Get a free ticket" "/#tickets"]))))
+
+(defn current-event-ctas
+  "The only call to action on archive pages: go to the current event."
+  [{:keys [short-title]}]
+  [[(str "Go to " short-title) "/"]])
+
+(defn- cta-buttons
+  "The last CTA is the primary one (solid), any before it are secondary."
+  [ctas]
+  (when (seq ctas)
+    [:div.nav-ctas
+     (map-indexed
+      (fn [i [label href]]
+        [:a {:class   (string/join " " ["btn" (if (= i (dec (count ctas))) "btn-accent" "btn-ghost")])
+             :href    href
+             :onclick "closeNav()"}
+         label])
+      ctas)]))
+
+(defn nav-component [ctas]
   [:nav#topnav.topnav {:aria-label "Main"}
    [:a.brand {:href "/"}
     [:img {:src "img/2019/logo.svg" :alt "" :width 44 :height 44}]
@@ -42,4 +81,4 @@
      (for [[label href] sections]
        [:li [:a {:href href :onclick "closeNav()"} label]])
      (archive-menu)]
-    [:a.btn.btn-accent {:href "/#cfp" :onclick "closeNav()"} "Submit a talk"]]])
+    (cta-buttons ctas)]])

@@ -35,6 +35,6 @@
 
 (defn to-html
   "Will take a map with things like content and output a html file in the public folder."
-  [{:keys [file-name title hero-facts main-component]}]
+  [{:keys [file-name title hero-facts main-component nav-ctas]}]
   (spit (str "public/" file-name ".html")
-        (page title (content (header-component title hero-facts) main-component))))
+        (page title (content (header-component title hero-facts) main-component nav-ctas))))

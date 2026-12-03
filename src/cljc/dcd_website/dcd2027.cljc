@@ -4,6 +4,11 @@
 
 (def sessionize-url "https://sessionize.com/dutch-clojure-days-2027")
 
+;; Which blocks are shown on the page. The CTAs in the top navigation follow
+;; whatever is rendered, so these are the only switches to flip.
+(def show-cfp? true)
+(def tickets-url nil) ;; set to the Eventbrite URL once registration opens
+
 (def hero-facts
   [["Saturday, May 15th, 2027" "A full day of Clojure talks"]
    ["City of Wesopa, Weesp"    "Herengracht 23, 1382 AG Weesp"]
@@ -18,8 +23,16 @@
      [:p "Dutch Clojure Days 2027 is scheduled to happen on "
       [:time {:date-time "2027-05-15"} [:b "Saturday, May 15th, 2027"]] "."]
      [:div.actions
-      [:a.btn.btn-light {:href "#cfp"} "Submit a talk"]
+      (when tickets-url [:a.btn.btn-light {:href "#tickets"} "Get your free ticket"])
+      (when show-cfp? [:a.btn {:class (if tickets-url "btn-outline" "btn-light") :href "#cfp"} "Submit a talk"])
       [:a.btn.btn-outline {:href "#location"} "See the venue"]]]]])
+
+(defn tickets-component []
+  [:section#tickets.band
+   [:h2 "Tickets"]
+   [:div.prose
+    [:p "Registrations are open and free of charge. Go ahead and "
+     [:a {:href tickets-url} "get your ticket now!"]]]])
 
 (defn cfp-component []
   [:section#cfp.band
@@ -49,7 +62,8 @@ we want to hear about it!"]
 (defn main-component []
   [:main.main
    (about-component)
-   (cfp-component)
+   (when tickets-url (tickets-component))
+   (when show-cfp? (cfp-component))
    (where-component)
    [:section#behave.band
     [:h2 "Code of Conduct"]
@@ -57,5 +71,6 @@ we want to hear about it!"]
 
 (def dcd2027-website-structure
   {:title          "Dutch Clojure Days 2027"
+   :short-title    "DCD 2027"
    :hero-facts     hero-facts
    :main-component (main-component)})

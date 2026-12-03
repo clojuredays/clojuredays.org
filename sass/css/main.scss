@@ -101,6 +101,8 @@ a { color: $highlight-dark; }
 .btn-light:hover { background: $ink; color: $white; }
 .btn-outline, .site .btn-outline { color: $white; box-shadow: inset 0 0 0 2px $white; }
 .btn-outline:hover { background: $white; color: $ink; }
+.btn-ghost, .site .btn-ghost { color: $ink; box-shadow: inset 0 0 0 2px $ink; }
+.btn-ghost:hover { background: $ink; color: $white; }
 
 // ---------------------------------------------------------------- site
 
@@ -186,6 +188,8 @@ a { color: $highlight-dark; }
       font-weight: 500;
       font-size: 15px;
     }
+
+    .nav-ctas { display: flex; flex: none; gap: 10px; }
 
     .btn { flex: none; min-height: 44px; padding: 10px 22px; font-size: 15px; }
   }
@@ -336,7 +340,7 @@ a { color: $highlight-dark; }
         border-bottom: 1px solid rgba($ink, 0.1);
       }
 
-      .btn { align-self: flex-start; }
+      .nav-ctas { flex-wrap: wrap; align-self: flex-start; }
 
       // Archive expands inline inside the panel
       .archive-toggle {
