@@ -943,7 +943,8 @@ a { color: $highlight-dark; }
 
   .footer-inner {
     display: grid;
-    grid-template-columns: minmax(0, 1.3fr) repeat(4, minmax(0, 1fr));
+    // the contacts column (2nd) sizes to its longest entry so it never wraps
+    grid-template-columns: minmax(0, 1.3fr) max-content repeat(3, minmax(0, 1fr));
     gap: 32px;
 
     @include upto($bp-xl) { grid-template-columns: repeat(3, minmax(0, 1fr)); }
@@ -979,6 +980,21 @@ a { color: $highlight-dark; }
   a:hover { color: $highlight-color; }
 
   .editions { display: flex; flex-wrap: wrap; gap: 4px 14px; }
+
+  .contact {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    align-self: flex-start;
+    white-space: nowrap;
+
+    // icons stay white; they follow the link's orange on hover
+    .contact-icon { flex: none; color: $white; transition: color 150ms ease; }
+    &:hover .contact-icon { color: $highlight-color; }
+
+    // very narrow phones: let long handles wrap rather than overflow
+    @include upto(360px) { white-space: normal; }
+  }
 }
 
 // ---------------------------------------------------------------- legacy (2019 timeline)
