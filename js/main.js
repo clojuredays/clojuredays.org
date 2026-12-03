@@ -1,18 +1,76 @@
-const collapseSidebar = function () {
-  let sidebar = document.getElementById('sidebar');
-  if (!sidebar.classList.contains('collapsed')) {
-    sidebar.classList.add('collapsed');
+const setArchiveOpen = function (open) {
+  const nav = document.getElementById('topnav');
+  if (!nav) {
+    return;
+  }
+  nav.classList.toggle('archive-open', open);
+  const toggle = nav.querySelector('.archive-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 };
 
-const switchSidebar = function () {
-  let sidebar = document.getElementById('sidebar');
-  if (sidebar.classList.contains('collapsed')) {
-    sidebar.classList.remove('collapsed');
-  } else {
-    sidebar.classList.add('collapsed');
+const toggleArchive = function () {
+  const nav = document.getElementById('topnav');
+  setArchiveOpen(!(nav && nav.classList.contains('archive-open')));
+};
+
+const setNavOpen = function (open) {
+  const nav = document.getElementById('topnav');
+  if (!nav) {
+    return;
+  }
+  nav.classList.toggle('open', open);
+  const toggle = nav.querySelector('.nav-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (!open) {
+    setArchiveOpen(false);
   }
 };
+
+const toggleNav = function () {
+  const nav = document.getElementById('topnav');
+  setNavOpen(!(nav && nav.classList.contains('open')));
+};
+
+const closeNav = function () {
+  setNavOpen(false);
+};
+
+document.addEventListener('keydown', function (e) {
+  if (e.key !== 'Escape') {
+    return;
+  }
+  const nav = document.getElementById('topnav');
+  if (nav && nav.classList.contains('archive-open')) {
+    // close the innermost menu first and give focus back to its button
+    setArchiveOpen(false);
+    const toggle = nav.querySelector('.archive-toggle');
+    if (toggle) {
+      toggle.focus();
+    }
+  } else {
+    closeNav();
+  }
+});
+
+// Clicking anywhere outside the archive menu closes it (desktop dropdown);
+// clicking outside the whole nav closes the mobile panel too.
+document.addEventListener('click', function (e) {
+  const nav = document.getElementById('topnav');
+  if (!nav) {
+    return;
+  }
+  const archive = nav.querySelector('.archive');
+  if (archive && !archive.contains(e.target)) {
+    setArchiveOpen(false);
+  }
+  if (!nav.contains(e.target)) {
+    setNavOpen(false);
+  }
+});
 
 const locations = {
   tq: {link: {href: 'https://tq.co',
@@ -35,7 +93,7 @@ const mapPopup = function(location) {
 
 const loadMap = function () {
   let locationMap = document.getElementById('location-map');
-  if (!locationMap) {
+  if (!locationMap || typeof L === 'undefined') {
     return;
   }
 
