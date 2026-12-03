@@ -7,14 +7,14 @@
 (def hero-facts
   [["Saturday, May 15th, 2027" "A full day of Clojure talks"]
    ["City of Wesopa, Weesp"    "Herengracht 23, 1382 AG Weesp"]
-   ["Free, by the community"   "7th edition, non-profit"]])
+   ["Free, by the community"   "9th edition, non-profit"]])
 
 (defn about-component []
   [:section#about.band.band-accent
    [:div.about-grid
     [:p.lead "A free, full day of Clojure talks, organised by the community for the community."]
     [:div
-     [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 7th edition of our " [:b "free"] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]
+     [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 9th edition of our " [:b "free"] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]
      [:p "Dutch Clojure Days 2027 is scheduled to happen on "
       [:time {:date-time "2027-05-15"} [:b "Saturday, May 15th, 2027"]] "."]
      [:div.actions

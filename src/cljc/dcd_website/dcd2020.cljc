@@ -20,7 +20,7 @@ later time. Stay tuned for news and make sure to follow us on twitter."]
 (defn about-component []
   [:div#about
    [:h2 "About DCD 2020"]
-   [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 5th edition of our " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]])
+   [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to our " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]])
 
 (defn cfp-component []
   [:div#cfp

@@ -8,7 +8,7 @@
    [:div.about-grid
     [:p.lead "Thank you for an amazing DCD 2026!"]
     [:div
-     [:p "The 6th edition of our " [:b "free"] " and non-profit Clojure conference, organised by the community for the community, happened on "
+     [:p "The 8th edition of our " [:b "free"] " and non-profit Clojure conference, organised by the community for the community, happened on "
       [:time {:date-time "2026-05-09"} [:b "Saturday, May 9th, 2026"]]
       " at the City of Wesopa in Weesp. Thanks to all the speakers, sponsors, volunteers and attendees who made it such a great day!"]
      [:div.actions
