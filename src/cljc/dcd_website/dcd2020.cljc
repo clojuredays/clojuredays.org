@@ -33,7 +33,7 @@ later time. Stay tuned for news and make sure to follow us on twitter."]
   [:div#tickets
    [:h2 "Tickets"]
    [:p "The conference is currently sold out, but fear not! As a free event, it often happens that tickets become available later during to cancellations. "
-    [:a {:href "https://twitter.com/clojuredays"}
+    [:a {:href "https://x.com/clojuredays"}
      "Stay tuned"] " for updates!"]
    [:p "In the meanwhile you can always"
     [:a {:href "https://www.eventbrite.com/e/dutch-clojure-day-2020-tickets-85069363757"} " join the waiting list"] " so you can get in as soon as a spot frees up."]
@@ -78,7 +78,7 @@ later time. Stay tuned for news and make sure to follow us on twitter."]
      [:img {:src "img/2019/sponsors/cognitect.svg" :alt "Cognitect"}]]
     [:a.sponsor.regular {:href "https://www.magnet.coop/" :target :_blank}
      [:img {:src "img/2020/sponsors/magnet.svg" :alt "Magnet"}]]
-    [:a.sponsor.regular {:href "https://twitter.com/iarenaza" :target :_blank}
+    [:a.sponsor.regular {:href "https://x.com/iarenaza" :target :_blank}
      [:img {:src "img/2020/sponsors/ian.svg" :alt "Iñaki Arenaza"}]]
     [:a.sponsor.regular {:href "https://www.brightin.nl/" :target :_blank}
      [:img {:src "img/2018/sponsors/brightin.png" :alt "Brightin"}]]

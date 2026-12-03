@@ -46,6 +46,18 @@
       the-string
       (str (subs the-string 0 (- max-length suffix-len)) suffix))))
 
+(defn- x-handle
+  "Normalises a speaker's X/Twitter handle: accepts `handle`, `@handle` or a
+  full twitter.com/x.com profile URL. Returns nil when there is no handle."
+  [twitter]
+  (when (string? twitter)
+    (let [handle (-> (string/trim twitter)
+                     (string/replace #"^(?i)(https?://)?(www\.|mobile\.)?(twitter|x)\.com/" "")
+                     (string/replace #"^@" "")
+                     (string/replace #"[/?#].*$" ""))]
+      (when-not (string/blank? handle)
+        handle))))
+
 (defn- speaker-name-block [{:keys [author type profile-pic twitter blog]} co-speaker?]
   [:div.speaker-name
    [:span.photo
@@ -53,9 +65,9 @@
             co-speaker? (assoc :class "co-speaker"))]]
    (when-not (= :placeholder type)
      [:h3 author])
-   (when twitter
-     [:a.twitter-link {:href (str "https://x.com/" twitter) :target :_blank}
-      [:span.twitter-handle [:img {:class "icon" :src "img/icons/x.svg"}] (str "@" twitter)]])
+   (when-let [handle (x-handle twitter)]
+     [:a.twitter-link {:href (str "https://x.com/" handle) :target :_blank}
+      [:span.twitter-handle [:img {:class "icon" :src "img/icons/x.svg"}] (str "@" handle)]])
    (when blog
      (let [link-url blog
            link-text (-> blog

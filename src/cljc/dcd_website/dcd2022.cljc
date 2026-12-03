@@ -19,7 +19,7 @@
   [:div#tickets
    [:h2 "Tickets"]
    [:p "The conference is currently sold out, but fear not! As a free event, it often happens that tickets become available later during to cancellations. "
-    [:a {:href "https://twitter.com/clojuredays"}
+    [:a {:href "https://x.com/clojuredays"}
      "Stay tuned"] " for updates!"]
    [:p "In the meanwhile you can always join the waitlist"
     #_[:a {:href "https://www.eventbrite.com/e/dutch-clojure-day-2022-tickets-380638669507"} " join the waiting list"] " so you can get in as soon as a spot frees up."]

@@ -3,7 +3,7 @@
 (def dcd-team
   [["Carlo Sciolla"      "https://codehopper.nl"]
    ["Joost Diepenmaat"   "https://jomco.nl/"]
-   ["Remco van 't Veer" "https://jomco.nl/"]])
+   ["Kirill Salykin"     "https://www.linkedin.com/in/kirill-salykin/"]])
 
 (def past-editions
   ["2026" "2022" "2020" "2019" "2018" "2017" "2016"])
@@ -18,7 +18,7 @@
     [:div.col
      [:h3 "Official contacts"]
      [:a {:href "mailto:events@clojuredays.org"} "events@clojuredays.org"]
-     [:a {:href "https://twitter.com/clojuredays"} "@clojuredays"]
+     [:a {:href "https://x.com/clojuredays"} "@clojuredays"]
      [:a {:rel "me" :href "https://functional.cafe/@clojuredays"}
       "@clojuredays@functional.cafe"]]
 
@@ -29,7 +29,7 @@
 
     [:div.col
      [:h3 "Design & Art"]
-     [:a {:href "https://artistlubov.cohart.com/" :target :_blank} "Lubov Soltan"]]
+     [:a {:href "https://artistlubov.square.site/" :target :_blank} "Lubov Soltan"]]
 
     [:div.col
      [:h3 "Past editions"]
