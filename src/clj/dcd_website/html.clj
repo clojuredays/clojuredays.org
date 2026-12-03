@@ -17,7 +17,7 @@
          [:meta {:name "og:description", :content "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands!"}]
          [:link {:rel "preconnect" :href "https://fonts.googleapis.com"}]
          [:link {:rel "preconnect" :href "https://fonts.gstatic.com" :crossorigin ""}]
-         [:link {:rel "stylesheet" :href "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"}]
+         [:link {:rel "stylesheet" :href "https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,100..700;1,100..700&display=swap"}]
          [:link {:media "screen", :type "text/css", :rel "stylesheet", :href "css/main.css"}]
          [:link {:sizes "32x32" :href "img/fav.png" :rel "icon"}]
          [:link {:sizes "192x192" :href "img/fav.png" :rel "icon"}]
