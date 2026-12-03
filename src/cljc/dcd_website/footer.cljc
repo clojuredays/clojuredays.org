@@ -20,7 +20,9 @@
      [:a {:href "mailto:events@clojuredays.org"} "events@clojuredays.org"]
      [:a {:href "https://x.com/clojuredays"} "@clojuredays"]
      [:a {:rel "me" :href "https://functional.cafe/@clojuredays"}
-      "@clojuredays@functional.cafe"]]
+      "@clojuredays@functional.cafe"]
+     [:a {:href "https://bsky.app/profile/clojuredays.bsky.social"}
+      "@clojuredays.bsky.social"]]
 
     [:div.col
      [:h3 "ClojureDays foundation"]
