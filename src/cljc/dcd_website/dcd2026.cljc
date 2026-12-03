@@ -6,7 +6,8 @@
 (defn about-component []
   [:div#about
    [:h2 "About DCD 2026"]
-   [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 6th edition of our " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]])
+   [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 6th edition of our " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]
+   [:p "DCD 2026 is over: thanks to all the speakers, sponsors, volunteers and attendees who made it such a great day! Check out the " [:a {:href "index.html"} "next edition"] "."]])
 
 (defn cfp-component []
   [:div#cfp
@@ -50,14 +51,14 @@ we want to hear about it!"]
 (defn when-component []
   [:div#date
    [:h2 "When?"]
-   [:p "Dutch Clojure Days is scheduled to happen on "
+   [:p "Dutch Clojure Days happened on "
     [:time {:date-time "2026-05-09"}
      [:b " Saturday, May 9th, 2026"]] "."]])
 
 (defn where-component []
   [:div#location
    [:h2 "Where?"]
-   (wesopa-location-component)])
+   (wesopa-location-component true)])
 
 (defn sponsors-component []
   [:div#sponsors
@@ -278,13 +279,12 @@ Lately, he's been lurking around open-source Clojure projects looking for easy b
    (about-component)
    (when-component)
    (where-component)
-   (tickets-component)
+   #_(tickets-component)
    #_(cfp-component)
    (sponsors-component)
    #_(sponsor-packages-component)
    [:div#agenda
     [:h2 "Agenda"]
-    [:p "The agenda below is just an indication as " [:a {:href "https://sessionize.com/dutch-clojure-days-2026/"} "our CfP is still ongoing!"]]
     (agenda-component agenda-data)]
    [:div#speakers
     [:h2 "Speakers"]

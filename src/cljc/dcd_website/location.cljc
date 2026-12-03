@@ -18,11 +18,15 @@
      "(Piet Heinkade 217, 1019 HM Amsterdam)"] "."]
    [:div#location-map {:location "cloudpirates"}]])
 
-(defn wesopa-location-component []
-  [:div.location
-   [:p "Dutch Clojure Days will take place at the amazing "
-    [:a {:href "https://wesopa.nl/city/" :target :_blank} "City of Wesopa"]
-    ", in the stunning Amsterdam city district of Weesp "
-    [:a {:href "https://maps.app.goo.gl/gfc9foREXeVhunTi9"}
-     "(Herengracht 23, 1382 AG Weesp)"] "."]
-   [:div#location-map {:location "wesopa"}]])
+(defn wesopa-location-component
+  ([] (wesopa-location-component false))
+  ([past?]
+   [:div.location
+    [:p (if past?
+          "Dutch Clojure Days took place at the amazing "
+          "Dutch Clojure Days will take place at the amazing ")
+     [:a {:href "https://wesopa.nl/city/" :target :_blank} "City of Wesopa"]
+     ", in the stunning Amsterdam city district of Weesp "
+     [:a {:href "https://maps.app.goo.gl/gfc9foREXeVhunTi9"}
+      "(Herengracht 23, 1382 AG Weesp)"] "."]
+    [:div#location-map {:location "wesopa"}]]))
