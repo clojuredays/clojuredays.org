@@ -1,14 +1,14 @@
 (ns dcd-website.dcd2019
   (:require [dcd-website.location :refer    [tq-location-component]]
             [dcd-website.header :refer [header-component]]
-            [dcd-website.agenda :refer [speakers-component agenda-component]]
+            [dcd-website.agenda :refer [speakers-component agenda-component recordings-component]]
             [dcd-website.coc :refer [code-of-conduct-component]]))
 
 (defn about-component []
   [:div#about
    [:h2 "About DCD '19"]
    [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands!"]
-   [:p "We welcome you to the 4th edition of our  " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere. Reserve your free spot today!"]
+   [:p "We welcome you to the 6th edition of our  " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere. Reserve your free spot today!"]
    (comment  [:h2 "Sponsorship Packages"]
              [:p "If you want to support us and Clojure community, consider sponsoring us. Please get in touch via email events@clojuredays.org. We offer two affordable sponsorship packages, check them out: "]
              [:img {:src "img/2019/sponsor.png" :width "600px"}]
@@ -69,7 +69,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :twitter "bbatsov"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/WTzzUSw6iaI"}
 
    {:time ["10:25" "11:10"]
     :author "Bahadir Cambel"
@@ -80,7 +80,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :twitter "bahadircambel"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/-7-2Ohw8C5s"}
 
    {:time ["11:20" "12:05"]
     :author "Rakhim Davletkaliyev"
@@ -90,7 +90,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :bio "Software developer since 2010. Co-founder of Hexlet, an educational startup from Finland which is the home of 200k students who learn computer programming and software development, get hired and build cool stuff. In November 2019 resigned as CEO and about to launch something new. I organize free workshops and open lectures on programming and computing in Helsinki. Blog at rakhim.org."
     :twitter "freetonik"
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/Uij-BvG_f58"}
 
    {:time ["12:05" "13:20"]
     :title "Lunch"
@@ -106,7 +106,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :twitter "superaking"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/yhQp-GDHnZ0"}
 
    {:title "Lightning Talks"
     :force-timeline-hidden? true
@@ -120,7 +120,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :bio "."
     :twitter "huima"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/WRI7lTJ_hX0"}
 
    {:time ["14:30" "14:45"]
     :title "Discourje: Automatically validated message exchange patterns in Clojure."
@@ -130,7 +130,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :bio "I got in touch with Clojure while reading about Java concurrency and was instantly fascinated by the elegance of Clojure’s syntax and macros. Inspired and enthused by previous research on high-level abstractions for MEPs (e.g., in Java, JavaScript, Rust, and Go), I initiated the Discourje project to bring such abstractions for the first time to Clojure. As a part-time master student at Open Universiteit, I am currently finishing my MSc thesis on Discourje (and its underlying formal theory!). In my full-time day-to-day job, I work as a software engineer at BlueTea (www.bluetea.nl) where we build virtual simulations and serious games."
     :twitter nil
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/Vf6lfrX5caw"}
 
    {:time ["14:45" "15:00"]
     :title "Re-find: discover functions with spec"
@@ -140,7 +140,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :bio "Michiel Borkent is a software developer and Clojurian. He can be found as @borkdude in various places on the web."
     :twitter "borkdude"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/Ygrml6tyrq0"}
 
    {:time ["15:00" "15:15"]
     :title "Future boot"
@@ -150,7 +150,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :bio "Matt is a self-proclaimed Clojure Entrepreneur. Using Clojure as a foundation for his startups, matt is currently working on solutions for the Canadian cannabis industry. He is also the lead maintainer of boot-clj and contributes heavily to Hoplon and the boot-clj ecosystem."
     :twitter "degree9io"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/xqGmE4KyhzQ"}
    #_{:time ["15:00" "15:15"]
       :title "TBD"
       :profile-pic "unknown.png"
@@ -176,7 +176,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :twitter "ladymeyy"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/mrXDc4e0e6s"}
 
    {:time ["16:40" "17:25"]
     :title "The rise and fall of e2e testing at scale"
@@ -187,7 +187,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :twitter "philomates"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/uqWsTANFo58"}
 
    {:time ["17:35" "18:20"]
     :title "Growing a biomedical search engine in Clojure"
@@ -197,7 +197,7 @@ Believe it or not, Bozhidar has hobbies and interests outside the realm of compu
     :bio "I once set out on doing academic research for a living, but then thought better of it. Received a Bachelor of Science degree in Artificial Intelligence from the University of Groningen, the Netherlands. I’m passionate about software development, user experience, and machine learning. Hobby astronomer by night."
     :twitter ""
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/EM61rn9Gxl4"}
 
    {:time ["18:20" "18:30"]
     :title "Closing"
@@ -236,6 +236,7 @@ You will see how you can get feedback from something better than actual humans: 
     (sponsors-component)]
    [:div#agenda
     [:h2 "Agenda"]
+    (recordings-component "DCD 2019" "PLjzcwcP9P2Lfcz38lDtMF_XupRnecKokz")
     (agenda-component agenda-data)]
    [:div#speakers
     [:h2 "Speakers"]

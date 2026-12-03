@@ -1,5 +1,6 @@
 (ns dcd-website.core
   (:require [dcd-website.html :as html]
+            [dcd-website.nav :refer [page-ctas current-event-ctas]]
             [dcd-website.dcd2016 :refer [dcd2016-website-structure]]
             [dcd-website.dcd2017 :refer [dcd2017-website-structure]]
             [dcd-website.dcd2018 :refer [dcd2018-website-structure]]
@@ -13,17 +14,30 @@
             )
   (:gen-class))
 
+;; the event the home page is about
+(def current-event dcd2027-website-structure)
+
+(defn- archive [structure file-name]
+  (assoc structure
+         :file-name file-name
+         :nav-ctas  (current-event-ctas current-event)))
+
+(defn- current [structure]
+  (assoc structure
+         :file-name "index"
+         :nav-ctas  (page-ctas (:main-component structure))))
+
 (defn pages
   "returns all the pages that need to be generated"
   []
-  [(assoc dcd2016-website-structure :file-name "dcd2016")
-   (assoc dcd2017-website-structure :file-name "dcd2017")
-   (assoc dcd2018-website-structure :file-name "dcd2018")
-   (assoc dcd2019-website-structure :file-name "dcd2019")
-   (assoc dcd2020-website-structure :file-name "dcd2020")
-   (assoc dcd2022-website-structure :file-name "dcd2022")
-   (assoc dcd2026-website-structure :file-name "dcd2026")
-   (assoc dcd2027-website-structure :file-name "index")])
+  [(archive dcd2016-website-structure "dcd2016")
+   (archive dcd2017-website-structure "dcd2017")
+   (archive dcd2018-website-structure "dcd2018")
+   (archive dcd2019-website-structure "dcd2019")
+   (archive dcd2020-website-structure "dcd2020")
+   (archive dcd2022-website-structure "dcd2022")
+   (archive dcd2026-website-structure "dcd2026")
+   (current current-event)])
 
 (defn -main [& _args]
   (println "Starting")

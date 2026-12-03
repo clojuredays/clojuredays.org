@@ -4,10 +4,16 @@
             [dcd-website.coc :refer [code-of-conduct-component]]))
 
 (defn about-component []
-  [:div#about
-   [:h2 "About DCD 2026"]
-   [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 6th edition of our " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]
-   [:p "DCD 2026 is over: thanks to all the speakers, sponsors, volunteers and attendees who made it such a great day! Check out the " [:a {:href "index.html"} "next edition"] "."]])
+  [:section#about.band.band-accent
+   [:div.about-grid
+    [:p.lead "Thank you for an amazing DCD 2026!"]
+    [:div
+     [:p "The 8th edition of our " [:b "free"] " and non-profit Clojure conference, organised by the community for the community, happened on "
+      [:time {:date-time "2026-05-09"} [:b "Saturday, May 9th, 2026"]]
+      " at the City of Wesopa in Weesp. Thanks to all the speakers, sponsors, volunteers and attendees who made it such a great day!"]
+     [:div.actions
+      [:a.btn.btn-light {:href "index.html"} "Meet us at DCD 2027"]
+      [:a.btn.btn-outline {:href "#agenda"} "See the agenda"]]]]])
 
 (defn cfp-component []
   [:div#cfp
@@ -27,13 +33,6 @@ we want to hear about it!"]
    [:p "Your presentation can be a short, 7 minute lightning talk, or a full 35 minute presentation."]
    [:p "From November 1rst, 2025 you can submit your proposal at " [:a {:href "https://sessionize.com/dutch-clojure-days-2026"} "Sessionize"] "."]])
 
-(defn tickets-component []
-  [:div#tickets
-   [:h2 "Tickets"]
-   [:p "Registrations are open and free of charge. Go ahead and "
-    [:a {:href "https://www.eventbrite.com/e/tickets-dutch-clojure-days-2026-1396444435899"} " get your ticket now!"]]
-   [:div#eventbrite-widget-container-eventbrite-widget-container-1396444435899]])
-
 (defn sponsor-packages-component []
   [:div#packages
    [:h2 "Sponsorship Packages"]
@@ -48,31 +47,25 @@ we want to hear about it!"]
     [:img {:src "img/2026/supporter.svg" :style "width: 100%; height: auto; max-width: 600px"}]]
    [:p "If you want to support and engage with the Dutch Clojure Days community, please get in touch via email at " [:a {:href "mailto:events@clojuredays.org"} "events@clojuredays.org"] "."]])
 
-(defn when-component []
-  [:div#date
-   [:h2 "When?"]
-   [:p "Dutch Clojure Days happened on "
-    [:time {:date-time "2026-05-09"}
-     [:b " Saturday, May 9th, 2026"]] "."]])
-
 (defn where-component []
-  [:div#location
-   [:h2 "Where?"]
-   (wesopa-location-component true)])
+  [:section#location.band
+   [:h2 "Venue"]
+   [:div.venue
+    (wesopa-location-component true)]])
 
 (defn sponsors-component []
-  [:div#sponsors
+  [:section#sponsors.band
    [:h2 "Sponsors"]
    [:div.sponsors
     [:p "DCD is a free event that is made possible thanks to our amazing sponsors and volunteers."]
-    [:h3.package "Partner"]
+    [:h3.package "Partners"]
     [:a.sponsor.platinum {:href "https://exoscale.com/" :target :_blank}
      [:img {:src "img/2026/sponsors/exoscale.svg" :alt "Exoscale"}]]
     [:a.sponsor.platinum {:href "https://freshcodeit.com/" :target :_blank}
      [:img {:src "img/2026/sponsors/freshcode.svg" :alt "FreshCode"}]]
     [:a.sponsor.platinum {:href "https://nu.co/" :target :_blank}
      [:img {:src "img/2026/sponsors/nubank.png" :alt "Nubank"}]]
-    [:h3.package "Supporter"]
+    [:h3.package "Supporters"]
     [:a.sponsor.supporter {:href "https://nextjournal.com/" :target :_blank}
      [:img {:src "img/2026/sponsors/nextjournal.svg" :alt "Nextjournal"}]]]])
 
@@ -275,23 +268,21 @@ Lately, he's been lurking around open-source Clojure projects looking for easy b
     :type :org}])
 
 (defn main-component []
-  [:article.main
+  [:main.main
    (about-component)
-   (when-component)
-   (where-component)
-   #_(tickets-component)
    #_(cfp-component)
-   (sponsors-component)
-   #_(sponsor-packages-component)
-   [:div#agenda
+   [:section#agenda.band
     [:h2 "Agenda"]
     (agenda-component agenda-data)]
-   [:div#speakers
+   (where-component)
+   (sponsors-component)
+   #_(sponsor-packages-component)
+   [:section#speakers.band.band-soft
     [:h2 "Speakers"]
     (speakers-component agenda-data)]
-   [:div#behave
+   [:section#behave.band
     [:h2 "Code of Conduct"]
-    (code-of-conduct-component)]])
+    [:div.prose (code-of-conduct-component)]]])
 
 (def dcd2026-website-structure
   {:title          "Dutch Clojure Days 2026"

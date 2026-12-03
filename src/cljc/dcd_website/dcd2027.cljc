@@ -2,51 +2,75 @@
   (:require [dcd-website.location :refer [wesopa-location-component]]
             [dcd-website.coc :refer [code-of-conduct-component]]))
 
+(def sessionize-url "https://sessionize.com/dutch-clojure-days-2027")
+
+;; Which blocks are shown on the page. The CTAs in the top navigation follow
+;; whatever is rendered, so these are the only switches to flip.
+(def show-cfp? true)
+(def tickets-url nil) ;; set to the Eventbrite URL once registration opens
+
+(def hero-facts
+  [["Saturday, May 15th, 2027" "A full day of Clojure talks"]
+   ["City of Wesopa, Weesp"    "Herengracht 23, 1382 AG Weesp"]
+   ["Free, by the community"   "9th edition, non-profit"]])
+
 (defn about-component []
-  [:div#about
-   [:h2 "About DCD 2027"]
-   [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 7th edition of our " [:b "free "] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]])
+  [:section#about.band.band-accent
+   [:div.about-grid
+    [:p.lead "A free, full day of Clojure talks, organised by the community for the community."]
+    [:div
+     [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands! We welcome you to the 9th edition of our " [:b "free"] " and non-profit Clojure conference organised by the community, for the community with a full day of amazing talks in a friendly welcoming atmosphere."]
+     [:p "Dutch Clojure Days 2027 is scheduled to happen on "
+      [:time {:date-time "2027-05-15"} [:b "Saturday, May 15th, 2027"]] "."]
+     [:div.actions
+      (when tickets-url [:a.btn.btn-light {:href "#tickets"} "Get your free ticket"])
+      (when show-cfp? [:a.btn {:class (if tickets-url "btn-outline" "btn-light") :href "#cfp"} "Submit a talk"])
+      [:a.btn.btn-outline {:href "#location"} "See the venue"]]]]])
 
-(defn when-component []
-  [:div#date
-   [:h2 "When?"]
-   [:p "Dutch Clojure Days is scheduled to happen on "
-    [:time {:date-time "2027-05-15"}
-     [:b " Saturday, May 15th, 2027"]] "."]])
-
-(defn where-component []
-  [:div#location
-   [:h2 "Where?"]
-   (wesopa-location-component)])
+(defn tickets-component []
+  [:section#tickets.band
+   [:h2 "Tickets"]
+   [:div.prose
+    [:p "Registrations are open and free of charge. Go ahead and "
+     [:a {:href tickets-url} "get your ticket now!"]]]])
 
 (defn cfp-component []
-  [:div#cfp
+  [:section#cfp.band
    [:h2 "Call for Proposals"]
-   [:p "Our CFP will be open from "
-    [:b "December 20th, 2026 "]
-    [:span "until "]
-    [:b "February 20th, 2027."]]
-   [:p "Are you involved in in the Clojure ecosystem? Are you proud of a
+   [:div.prose
+    [:p "Our CFP will be open from "
+     [:b "December 20th, 2026"]
+     " until "
+     [:b "February 20th, 2027"] "."]
+    [:p "Are you involved in in the Clojure ecosystem? Are you proud of a
 project you're working on?"]
-   [:p "Come and present at the Dutch Clojure Days 2027 Conference! Your
+    [:p "Come and present at the Dutch Clojure Days 2027 Conference! Your
 solution can be absurd, incredibly practical or make the world a
 better place. Show your warm Clojure-knitted sweaters, exciting live
 music setup, break-through open source tools, community work or
 perfectly executed business solution. If you're passionate about it,
 we want to hear about it!"]
-   [:p "Your presentation can be a short, 7 minute lightning talk, or a full 35 minute presentation."]
-   [:p "From December 20th, 2026 you can submit your proposal at " [:a {:href "https://sessionize.com/dutch-clojure-days-2027"} "Sessionize"] "."]])
+    [:p "Your presentation can be a short, 7 minute lightning talk, or a full 35 minute presentation."]
+    [:p "From December 20th, 2026 you can submit your proposal at " [:a {:href sessionize-url} "Sessionize"] "."]]])
+
+(defn where-component []
+  [:section#location.band
+   [:h2 "Venue"]
+   [:div.venue
+    (wesopa-location-component)]])
 
 (defn main-component []
-  [:article.main
+  [:main.main
    (about-component)
-   (when-component)
+   (when tickets-url (tickets-component))
+   (when show-cfp? (cfp-component))
    (where-component)
-   (cfp-component)
-   [:div#behave
+   [:section#behave.band
     [:h2 "Code of Conduct"]
-    (code-of-conduct-component)]])
+    [:div.prose (code-of-conduct-component)]]])
 
 (def dcd2027-website-structure
   {:title          "Dutch Clojure Days 2027"
+   :short-title    "DCD 2027"
+   :hero-facts     hero-facts
    :main-component (main-component)})
