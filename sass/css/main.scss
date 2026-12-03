@@ -409,7 +409,10 @@ a { color: $highlight-dark; }
 
 // ---------------------------------------------------------------- hero
 
+$stacked-title-lh: 1.04;
+
 .hero {
+  --hero-title-size: clamp(44px, 6.6vw, 104px);
   position: relative;
   display: flex;
   flex-direction: column;
@@ -427,12 +430,37 @@ a { color: $highlight-dark; }
     @extend %display;
     flex: 1 1 560px;
     margin: 0;
-    font-size: clamp(44px, 6.6vw, 104px);
+    font-size: var(--hero-title-size);
     line-height: 0.92;
     letter-spacing: -0.035em;
     text-wrap: balance;
 
-    @include upto($bp-xs) { font-size: 44px; }
+  }
+
+  // Current event: "Dutch / Clojure / Days 2027", one word per line with
+  // orange initials (like the footer) and the year after the last word.
+  // Each line steps further right, drawing "Days 2027" towards the centre.
+  .hero-title-stacked {
+    // Step each line so the orange "27" is centred on the page: its centre
+    // sits 3.983em into the last line (IBM Plex Sans 500), and the hero is a
+    // size container, so 50cqw is the page centre and 100cqw its width.
+    --step: calc((50cqw - max(16px, 5cqw, (100cqw - 1240px) / 2) - 3.983em) / 2);
+    text-wrap: initial;
+    // Enough room between the lines that the "j" of "Clojure" (descends 0.2em)
+    // stays clear of the "D" of "Days" (0.7em caps): a 0.14em gap
+    line-height: $stacked-title-lh;
+
+    .line { display: block; white-space: nowrap; }
+    .line:nth-child(2) { padding-left: var(--step); }
+    .line:nth-child(3) { padding-left: calc(2 * var(--step)); }
+    .initial { color: $highlight-color; }
+
+    // Phones are too narrow to centre "27" and still step the lines; the
+    // smaller type also wants a little more air between the lines
+    @include upto($bp-xs) {
+      --step: 0.6em;
+      line-height: 1.1;
+    }
   }
 
   .hero-facts {
@@ -471,6 +499,8 @@ a { color: $highlight-dark; }
   // Homepage: the hero takes the first screen minus a peek of the next band,
   // so it's obvious there's more below whatever the viewport height.
   &.hero-full {
+    --hero-title-size: calc(0.9 * clamp(44px, 6.6vw, 104px));
+    container-type: inline-size;
     height: calc(100vh - var(--nav-h) - var(--peek));
     height: calc(100svh - var(--nav-h) - var(--peek));
     min-height: 520px;
@@ -512,6 +542,14 @@ a { color: $highlight-dark; }
 
     @include upto($bp-xs) {
       .hero-facts { flex-basis: 100%; }
+    }
+
+    // Desktop, facts in a column beside the title: top-align them with the
+    // cap height of "Dutch": in IBM Plex Sans the cap top sits
+    // (line-height / 2 - 0.3192)em below the top of the title's line box
+    @include from($bp-xl + 1) {
+      .hero-text { align-items: flex-start; }
+      .hero-facts { margin-top: calc(#{$stacked-title-lh * 0.5 - 0.3192} * var(--hero-title-size)); }
     }
   }
 
