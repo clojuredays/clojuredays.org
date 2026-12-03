@@ -61,7 +61,7 @@
     :twitter      "unlog1c"
     :add-padding  true
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/HNp5EaRs3KI"}
 
    {:time         ["10:25" "11:10"]
     :title        "Online statistical analysis using transducers and sketch algorithms"
@@ -72,7 +72,7 @@
     :twitter      "sbelak"
     :add-padding  true
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/SpQpNM-p7Bg"}
 
    {:time         ["11:20" "12:05"]
     :title        "Practical Generative Testing Patterns"
@@ -86,7 +86,7 @@ He is passionate about fostering the Clojure community, conducts workshops, and 
 He is a partner at nilenso, a hippie tree hugging bicycle riding software cooperative based in Bangalore."
     :twitter      "sriharisriraman"
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/zjbcayvTcKQ"}
 
    {:time                    ["12:05" "13:20"]
     :title                   "Lunch"
@@ -102,7 +102,7 @@ He is a partner at nilenso, a hippie tree hugging bicycle riding software cooper
     :twitter      "wilkerlucio"
     :add-padding  true
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/r3zywlNflJI"}
 
    {:title                  "Lightning Talks"
     :force-timeline-hidden? true
@@ -116,7 +116,7 @@ He is a partner at nilenso, a hippie tree hugging bicycle riding software cooper
     :bio          "Valentin Waeselynck is the CTO of BandSquare, a platform providing web and CRM tools for managing audiences, built on top of Clojure and Datomic. He authored a few open-source libraries for Clojure and Datomic, including Datomock, scope-capture and Datofu. On the side, he enjoys doing maths and climbing mountains."
     :twitter      "val_waeselynck"
     :type         :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/dCInpNWlZ4k"}
 
    {:time         ["14:30" "14:45"]
     :title        "Stay agile with clojure.spec"
@@ -128,7 +128,7 @@ He is a partner at nilenso, a hippie tree hugging bicycle riding software cooper
 He has recently discovered the power of functional programming to tame the complexity of front-end development. He is impressed by the ability of clojure.spec to exceed the level of confidence in code integrity that comes with statically-typed languages while retaining the flexibility and fast-prototyping offered by dynamic languages."
     :twitter      nil
     :type         :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/onigyh05gMk"}
 
    {:time         ["14:45" "15:00"]
     :title        "Writing an asynchronous MQTT broker in Clojure (and a bit of Java)"
@@ -138,7 +138,7 @@ He has recently discovered the power of functional programming to tame the compl
     :bio          "Thomas has been writing bits of Clojure since 2011 and in 2016 he gave a talk at the Dutch Clojure Days about using MQTT in a Clojure(Script) application. This time he is back with an MQTT broker written in Clojure and just for good measure he he snug in some Java as well… because you can."
     :twitter      "thomasvdv007"
     :type         :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/XHuNpkMc__c"}
 
    {:time         ["15:00" "15:15"]
     :title        "REPtiLe - exercise your lizard brain and share REPLs in a cold-blooded browser"
@@ -150,7 +150,7 @@ REPtiLe is ideal for a small number of developers to work together in real-time.
     :bio          "Clojure developer / architect. co-host defn podcast and the apropos youtube channel"
     :twitter      "raymcdermott"
     :type         :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/6kKAAHFAnRs"}
 
    {:time                    ["15:15" "15:45"]
     :title                   "Coffee break"
@@ -167,7 +167,7 @@ REPtiLe is ideal for a small number of developers to work together in real-time.
     :twitter      "jmglov"
     :add-padding  true
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/kXb1DHw632s"}
 
    {:time         ["16:40" "17:25"]
     :title        "How we test at Nubank"
@@ -178,7 +178,7 @@ REPtiLe is ideal for a small number of developers to work together in real-time.
     :twitter      "pmatey"
     :add-padding  true
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/X_PXoiOIdMs"}
 
    {:time         ["17:35" "18:20"]
     :title        "5 years of Clojure: building better infrastructure with parentheses"
@@ -190,7 +190,7 @@ REPtiLe is ideal for a small number of developers to work together in real-time.
 Pierre-Yves is an active member of the open-source community as author of pithos and cyanite as well as key contributions to OpenBSD, collectd and riemann amongst others."
     :twitter      "pyr"
     :type         :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/vhALntE0cBE"}
 
    {:time   ["18:20" "18:30"]
     :title  "Closing"

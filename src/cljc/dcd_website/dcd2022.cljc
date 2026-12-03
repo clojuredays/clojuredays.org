@@ -107,7 +107,7 @@ Nikita has been programming in Clojure, Java, Python, Erlang for 17 years, been 
     :twitter "nikitonsky"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/cM5e_tJqbT8"}
 
    {:time ["10:25" "11:10"]
     :author "Paula Gearon"
@@ -123,7 +123,7 @@ An avid Clojure developer, Paula likes to work in the most technical parts of a 
     :twitter "quoll"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/WCRqNwZVK74"}
 
    {:time ["12:05" "14:15"]
     :title "Lunch"
@@ -148,7 +148,7 @@ Daniel has been in love with functional programming ever since his uni days, and
 He enjoys cycling, reading, playing Scrabble and spending time with cats (though not necessarily the other way round)."
     :twitter "nathell"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/0meEKX5BZG8"}
 
    {:time ["14:30" "14:45"]
     :title "Sorry For The Convenience: The Importance of Progressive Enhancement"
@@ -160,7 +160,7 @@ He enjoys cycling, reading, playing Scrabble and spending time with cats (though
 Software Developer for 15 years (Clojure for 9). Accessibility extremist and web archival enthusiast."
     #_#_:twitter "clojuredays"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/Tds4uHdf7Zk"}
 
    {:time ["14:45" "15:00"]
     :title "tagfl, task analysis generated from lisp"
@@ -181,7 +181,7 @@ One of my key contributions is with the Starling web portal, an Airbus and Earth
 Currently, I am building Daisy, a tool that transforms Figma design into a React library; my take on the gap between design and development."
     #_#_:twitter "clojuredays"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/uPPtuWSf27Q"}
 
    {:time ["15:00" "15:15"]
     :title "Clojupedia, linking the Clojure ecosystem"
@@ -193,7 +193,7 @@ Currently, I am building Daisy, a tool that transforms Figma design into a React
 After navigating through the Clojure ecosystem for many years, Adam Helins founded Protosens, a consulting company notably specialized in this wonderful language. He is also actively working on Convex.world, a super fast blockchain heavily inspired by Clojure constructs."
     :twitter "adamhelins"
     :type :lightning
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/fuhaYvqJe-E"}
 
    {:time ["15:15" "15:45"]
     :title "Coffee break"
@@ -214,7 +214,7 @@ Sung-Shik Jongmans is assistant professor at Open University of the Netherlands 
     #_#_:twitter "clojuredays"
     :add-padding true
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/AB0rLLVej6U"}
 
    {:time ["16:40" "17:25"]
     :title "Got a Guru?"
@@ -249,7 +249,7 @@ Would this increase the adoption of ClojureScript in the mainstream? Would this 
 Michiel Borkent, also known as @borkdude on the web, is an open source software developer who loves Clojure. He is the author of clj-kondo, babashka, SCI, nbb and other tools that you might have heard of. When he is not coding, he likes to go for a walk outdoors or eat vegetables!"
     :twitter "borkdude"
     :type :talk
-    :youtube-link nil}
+    :youtube-link "https://youtu.be/oCd74TQ-gf4"}
 
    {:time ["18:20" "18:30"]
     :title "Closing"
