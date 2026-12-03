@@ -192,6 +192,83 @@ a { color: $highlight-dark; }
 
   .nav-toggle { display: none; }
 
+  // Archive: a disclosure button listing the past editions
+  .archive { position: relative; }
+
+  .archive-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 0;
+    border: 0;
+    background: transparent;
+    color: $ink;
+    font: inherit;
+    font-weight: 500;
+    font-size: 15px;
+    line-height: inherit;
+    cursor: pointer;
+
+    &:hover { color: $highlight-dark; }
+    &:focus-visible { outline: 3px solid $highlight-color; outline-offset: 2px; border-radius: 4px; }
+
+    .caret { transition: transform 200ms ease; }
+  }
+
+  &.archive-open .archive-toggle .caret { transform: rotate(180deg); }
+
+  .archive-menu {
+    position: absolute;
+    top: calc(100% + 14px);
+    right: -16px;
+    min-width: 200px;
+    padding: 12px;
+    background: $white;
+    border: 1px solid rgba($ink, 0.12);
+    border-radius: 12px;
+    box-shadow: 0 16px 32px -12px rgba($ink, 0.35);
+    // hidden until opened
+    visibility: hidden;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition: opacity 150ms ease, transform 150ms ease, visibility 0s linear 150ms;
+
+    .archive-heading {
+      display: block;
+      padding: 0 8px 8px;
+      color: $muted;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    // overrides the generic `.nav-links ul` row layout (same specificity, later)
+    ul {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 4px;
+    }
+
+    ul a {
+      display: block;
+      padding: 8px 12px;
+      border-radius: 8px;
+      font-size: 16px;
+      font-weight: 600;
+      text-align: center;
+
+      &:hover, &:focus-visible { background: $beige; color: $highlight-dark; text-decoration: none; }
+    }
+  }
+
+  &.archive-open .archive-menu {
+    visibility: visible;
+    opacity: 1;
+    transform: none;
+    transition: opacity 150ms ease, transform 150ms ease;
+  }
+
   // Small desktops: tighten the link row so it stays on one line
   @media all and (min-width: $bp-xl + 1) and (max-width: 1180px) {
     gap: 20px;
@@ -260,7 +337,52 @@ a { color: $highlight-dark; }
       }
 
       .btn { align-self: flex-start; }
+
+      // Archive expands inline inside the panel
+      .archive-toggle {
+        width: 100%;
+        justify-content: space-between;
+        padding: 12px 4px;
+        font-size: 18px;
+        border-bottom: 1px solid rgba($ink, 0.1);
+      }
+
+      .archive-menu {
+        position: static;
+        min-width: 0;
+        padding: 0;
+        border: 0;
+        border-radius: 0;
+        box-shadow: none;
+        background: transparent;
+        transform: none;
+        // collapsed until opened (display, so hidden links are not focusable)
+        display: none;
+
+        .archive-heading { display: none; }
+      }
+
+      .archive-menu ul {
+        // a fixed column count: `auto-fill` makes Chrome size the panel as
+        // if the grid had a single column, leaving a big gap below it
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 8px;
+
+        @include from(600px) { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+        padding: 12px 0 4px;
+      }
+
+      .archive-menu ul a {
+        padding: 10px 8px;
+        min-height: 44px;
+        font-size: 17px;
+        border: 1px solid rgba($ink, 0.15);
+        border-bottom: 1px solid rgba($ink, 0.15);
+        background: $white;
+      }
     }
+
+    &.archive-open .archive-menu { display: block; }
 
     &.open {
       .nav-links {

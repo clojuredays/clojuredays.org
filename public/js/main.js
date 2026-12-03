@@ -1,3 +1,20 @@
+const setArchiveOpen = function (open) {
+  const nav = document.getElementById('topnav');
+  if (!nav) {
+    return;
+  }
+  nav.classList.toggle('archive-open', open);
+  const toggle = nav.querySelector('.archive-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+};
+
+const toggleArchive = function () {
+  const nav = document.getElementById('topnav');
+  setArchiveOpen(!(nav && nav.classList.contains('archive-open')));
+};
+
 const setNavOpen = function (open) {
   const nav = document.getElementById('topnav');
   if (!nav) {
@@ -7,6 +24,9 @@ const setNavOpen = function (open) {
   const toggle = nav.querySelector('.nav-toggle');
   if (toggle) {
     toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
+  }
+  if (!open) {
+    setArchiveOpen(false);
   }
 };
 
@@ -20,8 +40,35 @@ const closeNav = function () {
 };
 
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') {
+  if (e.key !== 'Escape') {
+    return;
+  }
+  const nav = document.getElementById('topnav');
+  if (nav && nav.classList.contains('archive-open')) {
+    // close the innermost menu first and give focus back to its button
+    setArchiveOpen(false);
+    const toggle = nav.querySelector('.archive-toggle');
+    if (toggle) {
+      toggle.focus();
+    }
+  } else {
     closeNav();
+  }
+});
+
+// Clicking anywhere outside the archive menu closes it (desktop dropdown);
+// clicking outside the whole nav closes the mobile panel too.
+document.addEventListener('click', function (e) {
+  const nav = document.getElementById('topnav');
+  if (!nav) {
+    return;
+  }
+  const archive = nav.querySelector('.archive');
+  if (archive && !archive.contains(e.target)) {
+    setArchiveOpen(false);
+  }
+  if (!nav.contains(e.target)) {
+    setNavOpen(false);
   }
 });
 
