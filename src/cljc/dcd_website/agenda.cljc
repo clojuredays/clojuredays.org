@@ -25,6 +25,15 @@
        :lightning [:span.tag.tag-lightning "Lightning"]
        nil)]))
 
+(defn recordings-component
+  "A note linking to the YouTube playlist with all the recordings of an edition."
+  [edition playlist-id]
+  [:p.section-note.recordings
+   "Missed a talk? "
+   [:a {:href   (str "https://www.youtube.com/playlist?list=" playlist-id)
+        :target :_blank}
+    (str "Watch all the " edition " recordings on YouTube")] "."])
+
 (defn agenda-component [agenda-data]
   [:ol.agenda
    (doall (->> agenda-data

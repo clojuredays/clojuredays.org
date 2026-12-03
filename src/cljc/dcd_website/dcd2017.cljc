@@ -1,7 +1,7 @@
 (ns dcd-website.dcd2017
   (:require [dcd-website.location :refer [tq-location-component]]
             [dcd-website.coc :refer [code-of-conduct-component]]
-            [dcd-website.agenda :refer [speakers-component agenda-component]]))
+            [dcd-website.agenda :refer [speakers-component agenda-component recordings-component]]))
 
 (defn call-for-paper-component []
   [:div
@@ -202,11 +202,7 @@
   [:article.main
    [:div#about
     [:h2 "About DCD17"]
-    [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands!"]
-    [:p "The recordings from the 2017 edition are available here: "]
-    [:p [:a {:href   "https://www.youtube.com/watch?v=nhwYgJqozg4&list=PLjzcwcP9P2Lc1ECd6sG0F4TnUVQBdYbmX"
-             :target :_blank}
-         "DCD17 Playlist on Youtube"]]]
+    [:p "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands!"]]
    [:div#cfp
     [:h2 "Call for papers"]
     (call-for-paper-component)]
@@ -221,6 +217,7 @@
     (sponsors-component)]
    [:div#agenda
     [:h2 "Agenda"]
+    (recordings-component "DCD 2017" "PLjzcwcP9P2Lc1ECd6sG0F4TnUVQBdYbmX")
     (agenda-component agenda-data)]
    [:div#speakers
     [:h2 "Speakers"]

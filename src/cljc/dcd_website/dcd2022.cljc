@@ -1,6 +1,6 @@
 (ns dcd-website.dcd2022
   (:require [dcd-website.location :refer [cloud-pirates-location-component]]
-            [dcd-website.agenda :refer [speakers-component agenda-component]]
+            [dcd-website.agenda :refer [speakers-component agenda-component recordings-component]]
             [dcd-website.coc :refer [code-of-conduct-component]]))
 
 (defn about-component []
@@ -271,6 +271,7 @@ Michiel Borkent, also known as @borkdude on the web, is an open source software 
    #_(sponsor-packages-component)
    [:div#agenda
     [:h2 "Agenda"]
+    (recordings-component "DCD 2022" "PLjzcwcP9P2Lc_0HMb4NcR-NiDIVcuYZB_")
     #_[:p "The agenda below is just an indication as " [:a {:href "https://sessionize.com/dutch-clojure-days-2022/"} "our CfP is still ongoing!"]]
     (agenda-component agenda-data)]
    [:div#speakers

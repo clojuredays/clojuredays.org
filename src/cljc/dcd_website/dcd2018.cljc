@@ -1,6 +1,6 @@
 (ns dcd-website.dcd2018
   (:require [dcd-website.location :refer [tq-location-component]]
-            [dcd-website.agenda :refer [speakers-component agenda-component]]
+            [dcd-website.agenda :refer [speakers-component agenda-component recordings-component]]
             [dcd-website.coc :refer [code-of-conduct-component]]))
 
 (defn about-component []
@@ -227,6 +227,7 @@ You will see how you can get feedback from something better than actual humans: 
     (when-component)]
    [:div#agenda
     [:h2 "Agenda"]
+    (recordings-component "DCD 2018" "PLjzcwcP9P2LcUlqzwDHqDOUsm0JUxqjrL")
     (agenda-component agenda-data)]
    [:div#sponsors
     [:h2 "Sponsors"]
