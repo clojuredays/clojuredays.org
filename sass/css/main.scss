@@ -965,6 +965,11 @@ a { color: $highlight-dark; }
 
     img { width: 56px; height: 56px; flex: none; }
 
+    // Desktop: stack the words so the D, C and D line up on the left
+    @include from($bp-xl + 1) {
+      .brand-name span { display: block; }
+    }
+
     @include upto($bp-xl) { grid-column: 1 / -1; }
   }
 

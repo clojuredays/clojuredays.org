@@ -38,7 +38,9 @@
    [:div.footer-inner
     [:div.footer-brand
      [:img {:src "img/2019/logo.svg" :alt "" :width 56 :height 56}]
-     [:span "Dutch Clojure Days"]]
+     ;; one word per line on desktop (see .brand-name in main.scss)
+     [:span.brand-name
+      (interpose " " (for [word ["Dutch" "Clojure" "Days"]] [:span word]))]]
 
     [:div.col
      [:h3 "Official contacts"]
