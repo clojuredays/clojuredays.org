@@ -1,26 +1,37 @@
 (ns dcd-website.agenda
   (:require [clojure.string :as string]))
 
-(defn table-row [{:keys [title time author co-speaker _type]}]
-  (let [[start end] time]
+(defn- speaker-slot? [{:keys [type profile-pic]}]
+  (and profile-pic (#{:lightning :talk :placeholder} type)))
+
+(defn- agenda-row [{:keys [title time author co-speaker type] :as slot}]
+  (let [[start end] time
+        kind        (or type (if author :talk :org))]
     ^{:key (str time author)}
-    [:tr
-     [:td.time
-      (when start [:p.start start])
-      (when end [:p.end end])]
-     [:td {:col-span (if author 1 2)} [:a {:href (str "#" title)} title]]
-     (when author
-       [:td author
-        (when-let [co-author (:author co-speaker)]
-          [:span.co-author
-           [:br]
-           co-author])])]))
+    [:li {:class (str "slot slot-" (name kind))}
+     [:span.time
+      (when start [:span.start start])
+      (when end [:span.end end])]
+     [:div.what
+      (if (speaker-slot? slot)
+        [:a.slot-title {:href (str "#" title)} title]
+        [:span.slot-title title])
+      (when author
+        [:span.who author
+         (when-let [co-author (:author co-speaker)]
+           (str " & " co-author))])]
+     (case kind
+       :talk      [:span.tag "Talk"]
+       :lightning [:span.tag.tag-lightning "Lightning"]
+       nil)]))
 
 (defn agenda-component [agenda-data]
-  [:div.agenda
-   [:table {:cell-spacing 0}
-    [:tbody
-     (doall (map table-row agenda-data))]]])
+  [:ol.agenda
+   (doall (->> agenda-data
+               ;; rows without a time are group headings ("Lightning Talks"):
+               ;; the per-slot tag already conveys that
+               (filter :time)
+               (map agenda-row)))])
 
 (defn- strip-protocol [url]
   (string/replace url #"https?://" ""))
@@ -37,8 +48,9 @@
 
 (defn- speaker-name-block [{:keys [author type profile-pic twitter blog]} co-speaker?]
   [:div.speaker-name
-   [:img (cond-> {:src (str "img/speakers/" profile-pic)}
-           co-speaker? (assoc :class "co-speaker"))]
+   [:span.photo
+    [:img (cond-> {:src (str "img/speakers/" profile-pic) :alt author :loading "lazy"}
+            co-speaker? (assoc :class "co-speaker"))]]
    (when-not (= :placeholder type)
      [:h3 author])
    (when twitter
@@ -83,6 +95,5 @@
 (defn speakers-component [agenda-data]
   [:div.speakers
    (doall (->> agenda-data
-               (filter #(and (:profile-pic %)
-                             (#{:lightning :talk :placeholder} (:type %))))
+               (filter speaker-slot?)
                (map speaker-component)))])

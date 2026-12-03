@@ -5,40 +5,34 @@
    ["Joost Diepenmaat"   "https://jomco.nl/"]
    ["Remco van 't Veer" "https://jomco.nl/"]])
 
+(def past-editions
+  ["2026" "2022" "2020" "2019" "2018" "2017" "2016"])
+
 (defn footer-component []
-  [:footer.footer
+  [:footer#archive.footer
+   [:div.footer-inner
+    [:div.footer-brand
+     [:img {:src "img/2019/logo.svg" :alt "" :width 56 :height 56}]
+     [:span "Dutch Clojure Days"]]
 
-   [:aside.sidebar]
-
-   [:article.main
     [:div.col
      [:h3 "Official contacts"]
-     [:span.email-info
-      [:a {:href "mailto:events@clojuredays.org"}
-       "events@clojuredays.org"]]
-     [:span.org-info
-      [:a {:href "https://twitter.com/clojuredays"}
-       "@clojuredays"]]
-     [:span.org-info
-      [:a {:rel "me"
-           :href "https://functional.cafe/@clojuredays"}
-       "@clojuredays@functional.cafe"]]]
+     [:a {:href "mailto:events@clojuredays.org"} "events@clojuredays.org"]
+     [:a {:href "https://twitter.com/clojuredays"} "@clojuredays"]
+     [:a {:rel "me" :href "https://functional.cafe/@clojuredays"}
+      "@clojuredays@functional.cafe"]]
 
     [:div.col
      [:h3 "ClojureDays foundation"]
-     [:span
-      [:div
-       (letfn [(organizer [[name link]]
-                 ^{:key link}
-                 [:span.org-info
-                  [:a {:href link
-                       :target :_blank}
-                   name]])]
-         (map organizer dcd-team))]]]
+     (for [[name link] dcd-team]
+       [:a {:href link :target :_blank} name])]
 
     [:div.col
      [:h3 "Design & Art"]
-     [:span
-      [:a {:href "https://artistlubov.cohart.com/"
-           :target :_blank}
-       "Lubov Soltan"]]]]])
+     [:a {:href "https://artistlubov.cohart.com/" :target :_blank} "Lubov Soltan"]]
+
+    [:div.col
+     [:h3 "Past editions"]
+     [:div.editions
+      (for [year past-editions]
+        [:a {:href (str "dcd" year ".html")} year])]]]])

@@ -1,9 +1,10 @@
 (ns dcd-website.main
-  (:require [dcd-website.sidebar :refer [sidebar-component]]
+  (:require [dcd-website.nav :refer [nav-component]]
             [dcd-website.footer :refer [footer-component]]))
 
 (defn content [header-component main-component]
   [:div.site
-   [:div.wrapper-header header-component]
-   [:div.wrapper (sidebar-component) main-component]
+   (nav-component)
+   header-component
+   main-component
    (footer-component)])

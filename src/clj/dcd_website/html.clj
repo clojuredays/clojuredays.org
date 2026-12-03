@@ -15,7 +15,9 @@
          [:meta {:property "og:image" :content "img/2019/logo.png"}]
          [:meta {:property "og:site_name", :content "clojuredays.org"}]
          [:meta {:name "og:description", :content "The Annual International Gathering of Clojure Enthusiasts and Practitioners in the Netherlands!"}]
-         [:link {:type "text/css" :href "https://fontlibrary.org/face/Quicksand:200,300,400,500,700" :media "screen" :rel "stylesheet"}]
+         [:link {:rel "preconnect" :href "https://fonts.googleapis.com"}]
+         [:link {:rel "preconnect" :href "https://fonts.gstatic.com" :crossorigin ""}]
+         [:link {:rel "stylesheet" :href "https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&display=swap"}]
          [:link {:media "screen", :type "text/css", :rel "stylesheet", :href "css/main.css"}]
          [:link {:sizes "32x32" :href "img/fav.png" :rel "icon"}]
          [:link {:sizes "192x192" :href "img/fav.png" :rel "icon"}]
@@ -33,6 +35,6 @@
 
 (defn to-html
   "Will take a map with things like content and output a html file in the public folder."
-  [{:keys [file-name title main-component]}]
+  [{:keys [file-name title hero-facts main-component]}]
   (spit (str "public/" file-name ".html")
-        (page title (content (header-component title) main-component))))
+        (page title (content (header-component title hero-facts) main-component))))

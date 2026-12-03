@@ -1,18 +1,29 @@
-const collapseSidebar = function () {
-  let sidebar = document.getElementById('sidebar');
-  if (!sidebar.classList.contains('collapsed')) {
-    sidebar.classList.add('collapsed');
+const setNavOpen = function (open) {
+  const nav = document.getElementById('topnav');
+  if (!nav) {
+    return;
+  }
+  nav.classList.toggle('open', open);
+  const toggle = nav.querySelector('.nav-toggle');
+  if (toggle) {
+    toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
   }
 };
 
-const switchSidebar = function () {
-  let sidebar = document.getElementById('sidebar');
-  if (sidebar.classList.contains('collapsed')) {
-    sidebar.classList.remove('collapsed');
-  } else {
-    sidebar.classList.add('collapsed');
-  }
+const toggleNav = function () {
+  const nav = document.getElementById('topnav');
+  setNavOpen(!(nav && nav.classList.contains('open')));
 };
+
+const closeNav = function () {
+  setNavOpen(false);
+};
+
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') {
+    closeNav();
+  }
+});
 
 const locations = {
   tq: {link: {href: 'https://tq.co',
@@ -35,7 +46,7 @@ const mapPopup = function(location) {
 
 const loadMap = function () {
   let locationMap = document.getElementById('location-map');
-  if (!locationMap) {
+  if (!locationMap || typeof L === 'undefined') {
     return;
   }
 
