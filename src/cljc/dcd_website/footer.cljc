@@ -40,7 +40,8 @@
      [:img {:src "img/2019/logo.svg" :alt "" :width 56 :height 56}]
      ;; one word per line on desktop (see .brand-name in main.scss)
      [:span.brand-name
-      (interpose " " (for [word ["Dutch" "Clojure" "Days"]] [:span word]))]]
+      (interpose " " (for [word ["Dutch" "Clojure" "Days"]]
+                       [:span [:span.initial (subs word 0 1)] (subs word 1)]))]]
 
     [:div.col
      [:h3 "Official contacts"]
