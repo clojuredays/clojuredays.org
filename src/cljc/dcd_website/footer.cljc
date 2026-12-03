@@ -58,7 +58,7 @@
 
     [:div.col
      [:h3 "Design & Art"]
-     [:a {:href "https://artistlubov.square.site/" :target :_blank} "Lubov Soltan"]]
+     [:a {:href "https://www.behance.net/lubovsoltan" :target :_blank} "Lubov Soltan"]]
 
     [:div.col
      [:h3 "Past editions"]
