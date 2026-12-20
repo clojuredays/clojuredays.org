@@ -59,12 +59,31 @@ we want to hear about it!"]
    [:div.venue
     (wesopa-location-component)]])
 
+(def sponsor-packages
+  [["partner"   "Partner package"]
+   ["sponsor"   "Sponsor package"]
+   ["supporter" "Supporter package"]])
+
+(defn sponsor-packages-component []
+  [:section#packages.band
+   [:h2 "Sponsorship Packages"]
+   [:div.prose
+    [:p "Want to join us in spreading the Clojure love? We'd be thrilled to have you as a sponsor! We've got three awesome sponsorship packages designed to fit every budget:"]]
+   [:div.packages
+    (for [[pkg alt] sponsor-packages
+          :let [src (str "img/2027/" pkg ".svg")]]
+      [:a.package {:href src :target "_blank"}
+       [:img {:src src :alt alt :loading "lazy"}]])]
+   [:div.prose
+    [:p "If you want to support and engage with the Dutch Clojure Days community, please get in touch via email at " [:a {:href "mailto:events@clojuredays.org"} "events@clojuredays.org"] "."]]])
+
 (defn main-component []
   [:main.main
    (about-component)
    (when tickets-url (tickets-component))
    (when show-cfp? (cfp-component))
    (where-component)
+   (sponsor-packages-component)
    [:section#behave.band
     [:h2 "Code of Conduct"]
     [:div.prose (code-of-conduct-component)]]])

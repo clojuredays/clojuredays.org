@@ -6,6 +6,7 @@
   [["About"              "/#about"]
    ["Call for proposals" "/#cfp"]
    ["Venue"              "/#location"]
+   ["Sponsorship"        "/#packages"]
    ["Code of conduct"    "/#behave"]])
 
 (defn- archive-menu

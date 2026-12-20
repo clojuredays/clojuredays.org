@@ -764,6 +764,26 @@ $stacked-title-lh: 1.04;
   @include upto($bp-xs) { height: 220px; }
 }
 
+// ---------------------------------------------------------------- sponsorship packages
+
+.packages {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 24px;
+  max-width: 760px;
+  margin: 8px 0 32px;
+
+  a.package {
+    display: block;
+    line-height: 0;
+    transition: transform .15s ease;
+
+    &:hover, &:focus-visible { transform: translateY(-3px); }
+  }
+
+  img { width: 100%; height: auto; }
+}
+
 // ---------------------------------------------------------------- sponsors
 //
 // Tiers share one flex row; the higher the tier, the bigger the tile.
