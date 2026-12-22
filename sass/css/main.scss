@@ -1051,6 +1051,17 @@ $stacked-title-lh: 1.04;
 
   .editions { display: flex; flex-wrap: wrap; gap: 4px 14px; }
 
+  // full-width bottom row: privacy policy and terms
+  .footer-legal {
+    grid-column: 1 / -1;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 4px 24px;
+    padding-top: 20px;
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    font-size: 14px;
+  }
+
   .contact {
     display: inline-flex;
     align-items: center;

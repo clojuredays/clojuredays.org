@@ -64,4 +64,8 @@
      [:h3 "Past editions"]
      [:div.editions
       (for [year past-editions]
-        [:a {:href (str "dcd" year ".html")} year])]]]])
+        [:a {:href (str "dcd" year ".html")} year])]]
+
+    [:div.footer-legal
+     [:a {:href "https://foundation.clojuredays.org/privacy.html"} "Privacy policy"]
+     [:a {:href "https://foundation.clojuredays.org/terms.html"} "Terms and conditions"]]]])
